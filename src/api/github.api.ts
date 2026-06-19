@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { GithubData, ContributionData, ActivityItem } from '../types/github.types';
 
-const VITE_API_URL = import.meta.env.VITE_API_URL || '';
+const rawApiUrl = import.meta.env.VITE_API_URL || '';
+const VITE_API_URL = rawApiUrl.replace(/\/+$/, '');
 
 export async function fetchGithubData(username: string): Promise<GithubData> {
   try {
